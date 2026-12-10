@@ -7,7 +7,14 @@ several accounts and models. This tap installs its signed and notarized release.
 brew install --cask ulascanerturk/kovan/kovan
 ```
 
-Once the tap is added (`brew tap ulascanerturk/kovan`), `brew install --cask kovan` is enough.
+The full name trusts this cask only (Homebrew's [tap trust](https://docs.brew.sh/Tap-Trust)). To use the short
+name, tap and trust it first:
+
+```sh
+brew tap ulascanerturk/kovan
+brew trust --cask ulascanerturk/kovan/kovan
+brew install --cask kovan
+```
 
 Requires macOS 14 (Sonoma) or later on Apple Silicon.
 
