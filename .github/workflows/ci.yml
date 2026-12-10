@@ -1,0 +1,23 @@
+# Style and audit of the cask on every push and pull request.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: macos-latest
+    steps:
+      - name: Set up Homebrew (taps this repository)
+        uses: Homebrew/actions/setup-homebrew@8f7ee6bcc045d8ec1a9177445a0ace186f166508 # main, 2026-12-09
+
+      - name: Style
+        run: brew style ulascanerturk/kovan
+
+      - name: Audit
+        run: brew audit --cask --strict --online ulascanerturk/kovan/kovan
